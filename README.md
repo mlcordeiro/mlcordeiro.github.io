@@ -1,4 +1,4 @@
-# Portfólio de Maria Laura Cordeiro
+# Portfólio de Laura Cordeiro
 
 Página com meus projetos de desenvolvimento web, mobile e dados.
 

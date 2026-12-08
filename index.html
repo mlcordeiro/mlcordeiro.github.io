@@ -7,37 +7,74 @@
   <meta name="description" content="Portfólio de Maria Laura Cordeiro, estudante de Sistemas de Informação na UFRPE. Projetos de desenvolvimento web, mobile e dados.">
   <meta property="og:title" content="Maria Laura Cordeiro: portfólio">
   <meta property="og:description" content="Projetos de desenvolvimento web, mobile e dados.">
+  <meta name="theme-color" content="#f6f5fb">
   <link rel="icon" href="img/icone.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Aplica o tema antes de desenhar a página, para não piscar no tema errado -->
+  <script>
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('tema'); } catch (e) {}
+      if (tema !== 'claro' && tema !== 'escuro') {
+        tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      }
+      document.documentElement.dataset.tema = tema;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
   <a class="pular" href="#projetos">Ir para os projetos</a>
 
-  <header class="topo">
-    <h1 class="nome">Maria Laura<br>Cordeiro</h1>
-    <p class="chamada">Gosto de partir de um problema real e chegar a um sistema simples de usar: da agenda de um salão ao monitoramento da água em Pernambuco.</p>
-    <p class="situacao">Estudante do 4º período de Sistemas de Informação na UFRPE, em Recife.</p>
-    <nav class="contatos" aria-label="Contato">
-      <a class="botao botao-cheio" href="mailto:lauracordeiro259@gmail.com">Enviar e-mail</a>
-      <a class="botao" href="https://www.linkedin.com/in/laura-cordeiro-285768350/">LinkedIn</a>
-      <a class="botao" href="https://github.com/mlcordeiro">GitHub</a>
+  <header class="barra" id="barra">
+    <a class="logo" href="#inicio" aria-label="Início">LC</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contato">Contato</a>
     </nav>
+    <button type="button" class="tema" id="btn-tema" aria-label="Ativar modo noturno">
+      <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+      <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
   </header>
 
+  <section class="abertura" id="inicio" aria-labelledby="nome">
+    <div class="brilho" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="selo"><span class="ponto" aria-hidden="true"></span>Em busca de estágio em desenvolvimento web</p>
+    <h1 class="nome" id="nome">
+      <span class="palavra"><span>Maria</span></span>
+      <span class="palavra"><span>Laura</span></span>
+      <span class="palavra palavra-destaque"><span>Cordeiro</span></span>
+    </h1>
+    <p class="chamada">Gosto de partir de um problema real e chegar a um sistema simples de usar: da agenda de um salão ao monitoramento da água em Pernambuco.</p>
+    <p class="situacao">Estudante do 4º período de Sistemas de Informação na UFRPE, em Recife.</p>
+    <div class="acoes">
+      <a class="botao botao-cheio" href="#projetos">Ver projetos</a>
+      <a class="botao" href="https://www.linkedin.com/in/laura-cordeiro-285768350/">LinkedIn</a>
+      <a class="botao" href="https://github.com/mlcordeiro">GitHub</a>
+    </div>
+  </section>
+
   <main id="projetos" tabindex="-1">
-    <h2 class="titulo-secao">Projetos</h2>
+    <div class="cabecalho-secao revelar">
+      <h2>Projetos</h2>
+      <p>Dois projetos pessoais e dois feitos em equipe na UFRPE.</p>
+    </div>
 
     <!-- Painel pluviométrico -->
-    <article class="projeto" aria-labelledby="p-painel">
+    <article class="projeto revelar" aria-labelledby="p-painel">
       <figure class="vitrine vitrine-painel">
-        <img src="img/painel-pluviometrico.webp" width="1100" height="1014" loading="lazy"
-             alt="Tela do painel com o pluviômetro de hoje, o aviso de chuva forte perto da maré alta e os gráficos de chuva e maré das próximas 48 horas">
+        <div class="moldura">
+          <img src="img/painel-pluviometrico.webp" width="1100" height="1014" loading="lazy"
+               alt="Tela do painel com o pluviômetro de hoje, o aviso de chuva forte perto da maré alta e os gráficos de chuva e maré das próximas 48 horas">
+        </div>
         <figcaption>Captura com os dados de exemplo do próprio painel</figcaption>
       </figure>
       <div class="ficha">
-        <h3 id="p-painel">Painel pluviométrico da RMR</h3>
         <p class="contexto">Projeto pessoal, 2026</p>
+        <h3 id="p-painel">Painel pluviométrico da RMR</h3>
         <p>Previsão de chuva e maré para o Recife e mais cinco cidades da Região Metropolitana. O painel avisa quando chuva forte coincide com maré alta, que é quando a água demora mais a escoar e as áreas baixas alagam.</p>
         <h4>O que fiz</h4>
         <ul class="feitos">
@@ -45,16 +82,18 @@
           <li>Gráficos com Chart.js, calendário de chuva do ano e ranking de recordes, todos com versão em tabela para leitores de tela</li>
           <li>Regras separadas da interface e cobertas por 15 testes automatizados</li>
         </ul>
-        <p class="tecnologias">HTML, CSS, JavaScript, Chart.js, Open-Meteo</p>
+        <ul class="tecnologias" aria-label="Tecnologias">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Chart.js</li><li>Open-Meteo</li>
+        </ul>
         <p class="links">
-          <a href="https://mlcordeiro.github.io/painel-pluviometrico-rmr/">Ver online</a>
+          <a class="link-cheio" href="https://mlcordeiro.github.io/painel-pluviometrico-rmr/">Ver online</a>
           <a href="https://github.com/mlcordeiro/painel-pluviometrico-rmr">Código</a>
         </p>
       </div>
     </article>
 
     <!-- AquaSense -->
-    <article class="projeto" aria-labelledby="p-aqua">
+    <article class="projeto revelar" aria-labelledby="p-aqua">
       <figure class="vitrine vitrine-aqua">
         <div class="telas">
           <img src="img/aquasense-dashboard.webp" width="520" height="1098" loading="lazy" alt="Tela do painel estratégico do gestor, com gráficos de alertas e mapa da região">
@@ -64,8 +103,8 @@
         <figcaption>Telas do perfil gestor</figcaption>
       </figure>
       <div class="ficha">
+        <p class="contexto">Grupo de 5 pessoas, disciplinas DSI e PISI 3, UFRPE, 2026</p>
         <h3 id="p-aqua">AquaSense</h3>
-        <p class="contexto">Projeto em grupo de 5 pessoas, disciplinas DSI e PISI 3, UFRPE, 2026</p>
         <p>Aplicativo de monitoramento participativo da qualidade da água em Pernambuco. Comunidade, colaboradores, equipes técnicas e gestores registram e validam dados no mapa. Um estudo de ciência de dados classifica a qualidade da água com aprendizado de máquina.</p>
         <h4>O que fiz</h4>
         <ul class="feitos">
@@ -73,9 +112,11 @@
           <li>Mapa e tela inicial do gestor, telas de perfil, cadastro de técnicos e confirmação por e-mail na troca de senha</li>
           <li>Na parte de dados, os experimentos com LightGBM, a comparação entre algoritmos e a validação temporal com LightGBM e SVM</li>
         </ul>
-        <p class="tecnologias">React Native, Expo, TypeScript, Firebase, Google Maps, Python, pandas, scikit-learn, LightGBM, Dash</p>
+        <ul class="tecnologias" aria-label="Tecnologias">
+          <li>React Native</li><li>Expo</li><li>TypeScript</li><li>Firebase</li><li>Google Maps</li><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>Dash</li>
+        </ul>
         <p class="links">
-          <a href="https://dashboard-aquasense.onrender.com">Dashboard online</a>
+          <a class="link-cheio" href="https://dashboard-aquasense.onrender.com">Dashboard online</a>
           <a href="https://github.com/pablonvsx/dsi-ufrpe">Código do app</a>
           <a href="https://github.com/pablonvsx/pisi3-ufrpe">Código da análise</a>
         </p>
@@ -83,14 +124,16 @@
     </article>
 
     <!-- Estúdio Maré -->
-    <article class="projeto" aria-labelledby="p-mare">
+    <article class="projeto revelar" aria-labelledby="p-mare">
       <figure class="vitrine vitrine-mare">
-        <img src="img/estudio-mare.webp" width="1100" height="660" loading="lazy"
-             alt="Capa do site do Estúdio Maré, com o nome do salão sobre fotos em preto e branco e o botão Agendar serviço">
+        <div class="moldura">
+          <img src="img/estudio-mare.webp" width="1100" height="660" loading="lazy"
+               alt="Capa do site do Estúdio Maré, com o nome do salão sobre fotos em preto e branco e o botão Agendar serviço">
+        </div>
       </figure>
       <div class="ficha">
-        <h3 id="p-mare">Estúdio Maré</h3>
         <p class="contexto">Projeto pessoal, 2026</p>
+        <h3 id="p-mare">Estúdio Maré</h3>
         <p>Agendamento online para um salão de beleza. O cliente vê só os horários realmente livres e reserva em três passos, sem esperar resposta no WhatsApp. O dono acompanha a agenda, bloqueia horários e cuida dos serviços num painel com senha.</p>
         <h4>O que fiz</h4>
         <ul class="feitos">
@@ -98,34 +141,40 @@
           <li>Interface sem framework, com identidade visual própria, animações e uso pelo teclado</li>
           <li>37 testes automatizados, incluindo pedidos simultâneos para o mesmo horário</li>
         </ul>
-        <p class="tecnologias">HTML, CSS, JavaScript, Node.js, Express, SQLite</p>
+        <ul class="tecnologias" aria-label="Tecnologias">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>SQLite</li>
+        </ul>
         <p class="links">
-          <a href="https://github.com/mlcordeiro/estudio_mare_agendamento">Código</a>
+          <a class="link-cheio" href="https://github.com/mlcordeiro/estudio_mare_agendamento">Código</a>
         </p>
       </div>
     </article>
 
     <!-- Mutare -->
-    <article class="projeto" aria-labelledby="p-mutare">
+    <article class="projeto revelar" aria-labelledby="p-mutare">
       <figure class="vitrine vitrine-mutare">
-        <div class="terminal" role="img" aria-label="Terminal com o menu principal do Mutare e o mascote dizendo: É isso aí, tá arrasando!">
-          <p class="t-magenta">=== MUTARE - GERENCIAMENTO DE HÁBITOS ===</p>
-          <p>[1] Login</p>
-          <p>[2] Cadastro</p>
-          <p>[3] Sair</p>
-          <p class="t-espaco t-azul">=== MENU DE HÁBITOS ===</p>
-          <p>[1] Inserir hábito</p>
-          <p>[4] Progresso</p>
-          <p>[5] Hábitos Recomendados</p>
-          <p class="t-espaco">=== Seu mascote motivacional ===</p>
-          <p class="t-amarelo t-rosto">(^_^)</p>
-          <p class="t-ciano">É isso aí, tá arrasando!!</p>
+        <div class="terminal">
+          <div class="terminal-barra" aria-hidden="true"><span></span><span></span><span></span><em>mutare.py</em></div>
+          <!-- Os textos estão todos no HTML; o script só os revela linha a linha -->
+          <div class="terminal-corpo" id="terminal" role="img" aria-label="Terminal com o menu principal do Mutare e o mascote dizendo: É isso aí, tá arrasando!">
+            <p class="t-magenta">=== MUTARE - GERENCIAMENTO DE HÁBITOS ===</p>
+            <p>[1] Login</p>
+            <p>[2] Cadastro</p>
+            <p>[3] Sair</p>
+            <p class="t-espaco t-azul">=== MENU DE HÁBITOS ===</p>
+            <p>[1] Inserir hábito</p>
+            <p>[4] Progresso</p>
+            <p>[5] Hábitos Recomendados</p>
+            <p class="t-espaco">=== Seu mascote motivacional ===</p>
+            <p class="t-amarelo t-rosto">(^_^)</p>
+            <p class="t-ciano">É isso aí, tá arrasando!!</p>
+          </div>
         </div>
         <figcaption>Textos do programa, reproduzidos da tela do terminal</figcaption>
       </figure>
       <div class="ficha">
+        <p class="contexto">Dupla, disciplina PISI 1, UFRPE, 2025</p>
         <h3 id="p-mutare">Mutare</h3>
-        <p class="contexto">Projeto em dupla, disciplina PISI 1, UFRPE, 2025</p>
         <p>Gerenciador de hábitos no terminal, inspirado em "O Poder do Hábito", de Charles Duhigg. Tem cadastro de hábitos, progresso com pontos e níveis, um mascote que reage ao desempenho, recomendações de hábitos e verificação em duas etapas por e-mail.</p>
         <h4>O que fiz</h4>
         <ul class="feitos">
@@ -133,33 +182,43 @@
           <li>Recuperação de senha com código enviado por e-mail</li>
           <li>Coautoria do artigo científico que apresenta o projeto</li>
         </ul>
-        <p class="tecnologias">Python, SQLite, bcrypt, SMTP</p>
+        <ul class="tecnologias" aria-label="Tecnologias">
+          <li>Python</li><li>SQLite</li><li>bcrypt</li><li>SMTP</li>
+        </ul>
         <p class="links">
-          <a href="https://github.com/pedroailton/mutare-project">Código</a>
+          <a class="link-cheio" href="https://github.com/pedroailton/mutare-project">Código</a>
           <a href="https://github.com/pedroailton/mutare-project/blob/main/ARTIGO_CIENTIFICO_MUTARE.pdf">Artigo (PDF)</a>
         </p>
       </div>
     </article>
   </main>
 
-  <section class="sobre" aria-labelledby="h-sobre">
-    <h2 class="titulo-secao" id="h-sobre">Com o que trabalho</h2>
-    <dl class="habilidades">
-      <div><dt>Web</dt><dd>HTML, CSS, JavaScript, TypeScript, Node.js, Express, Chart.js</dd></div>
-      <div><dt>Mobile</dt><dd>React Native com Expo</dd></div>
-      <div><dt>Dados</dt><dd>Python, pandas, scikit-learn, LightGBM, Dash</dd></div>
-      <div><dt>Bancos de dados</dt><dd>SQLite, Firebase Firestore</dd></div>
-      <div><dt>Ferramentas</dt><dd>Git e GitHub</dd></div>
-    </dl>
+  <section class="habilidades" id="habilidades" aria-labelledby="h-hab">
+    <div class="cabecalho-secao revelar">
+      <h2 id="h-hab">Com o que trabalho</h2>
+    </div>
+    <div class="grupos">
+      <div class="grupo revelar"><h3>Web</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Chart.js</li></ul></div>
+      <div class="grupo revelar"><h3>Mobile</h3><ul><li>React Native</li><li>Expo</li></ul></div>
+      <div class="grupo revelar"><h3>Dados</h3><ul><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>Dash</li></ul></div>
+      <div class="grupo revelar"><h3>Bancos de dados</h3><ul><li>SQLite</li><li>Firebase Firestore</li></ul></div>
+      <div class="grupo revelar"><h3>Ferramentas</h3><ul><li>Git</li><li>GitHub</li></ul></div>
+    </div>
   </section>
 
-  <footer class="rodape" aria-labelledby="h-contato">
-    <h2 class="titulo-secao" id="h-contato">Contato</h2>
-    <a class="email" href="mailto:lauracordeiro259@gmail.com">lauracordeiro259@gmail.com</a>
-    <p class="rodape-links">
-      <a href="https://www.linkedin.com/in/laura-cordeiro-285768350/">LinkedIn</a>
-      <a href="https://github.com/mlcordeiro">GitHub</a>
-    </p>
+  <footer class="contato" id="contato" aria-labelledby="h-contato">
+    <div class="contato-cartao revelar">
+      <h2 id="h-contato">Vamos conversar?</h2>
+      <a class="email" href="mailto:lauracordeiro259@gmail.com">lauracordeiro259@gmail.com</a>
+      <div class="acoes">
+        <button type="button" class="botao botao-cheio" id="btn-copiar" data-email="lauracordeiro259@gmail.com">Copiar e-mail</button>
+        <a class="botao" href="https://www.linkedin.com/in/laura-cordeiro-285768350/">LinkedIn</a>
+        <a class="botao" href="https://github.com/mlcordeiro">GitHub</a>
+      </div>
+      <p class="aviso-copia" id="aviso-copia" role="status" aria-live="polite"></p>
+    </div>
   </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>
